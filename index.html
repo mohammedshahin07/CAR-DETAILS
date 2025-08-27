@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car World</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-50">
+
+  <h1 class="mb-10 text-4xl font-extrabold tracking-tight text-blue-900 md:text-5xl lg:text-6xl text-center">
+    CAR WORLD
+  </h1>
+
+
+  <div class="flex flex-col md:flex-row justify-center gap-8 px-4">
+
+
+    <form class="max-w-sm w-full border p-8 rounded-lg shadow bg-white">
+      <div class="mb-6">
+        <h2 class="text-2xl font-semibold text-center text-blue-500 mb-4">Enter Details</h2>
+        <label class="block mb-2 text-sm font-medium text-gray-900">Car Brand:</label>
+        <input type="text" id="car_brand"
+          class="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-base focus:ring-blue-500 focus:border-blue-500">
+      </div>
+      <div class="mb-6">
+        <label class="block mb-2 text-sm font-medium text-gray-900">Price:</label>
+        <input type="text" id="price"
+          class="block w-full p-2.5 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-sm focus:ring-blue-500 focus:border-blue-500">
+      </div>
+      <div class="mb-6">
+        <label class="block mb-2 text-sm font-medium text-gray-900">Key:</label>
+        <input type="text" id="key"
+          class="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-sm focus:ring-blue-500 focus:border-blue-500">
+      </div>
+      <button type="button" onclick="store()"
+        class="w-full text-green-700 hover:text-white border border-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5">Store
+        Record</button>
+    </form>
+
+
+    <form class="max-w-sm w-full border p-8 rounded-lg shadow bg-white">
+      <h2 class="text-2xl font-semibold text-center text-blue-500 mb-6">Retrieve Item</h2>
+      <label class="block mb-2 text-sm font-medium text-gray-900">Key:</label>
+      <input type="text" id="sui" 
+        class="block w-full p-2.5 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-base focus:ring-blue-500 focus:border-blue-500 mb-6">
+      <button type="button" onclick="retrive()"
+        class="w-full text-blue-700 hover:text-white border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5">Retrieve
+        Record</button>
+        <div id="retrive_result"></div>
+    </form>
+
+
+    <form class="max-w-sm w-full border p-8 rounded-lg shadow bg-white">
+      <h2 class="text-2xl font-semibold text-center text-blue-500 mb-6">Delete Item</h2>
+      <label class="block mb-2 text-sm font-medium text-gray-900">Key:</label>
+      <input type="text" id="suuii"
+        class="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-sm focus:ring-blue-500 focus:border-blue-500 mb-6">
+      <button type="button" onclick="remove()"
+        class="w-full text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5">Delete
+        Record</button>
+        <div id="delete_result"></div>
+    </form>
+
+   
+
+  </div>
+  <br>
+
+<DIV class="flex justify-center ">
+<button type="button"  onclick="fclear()"  class="text-white bg-gradient-to-r from-cyan-400 via-cyan-500 to-cyan-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-cyan-300 dark:focus:ring-cyan-800 shadow-lg shadow-cyan-500/50 dark:shadow-lg dark:shadow-cyan-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2">CLEAR RECORDS</button>
+</DIV>
+  
+
+  <script>
+    function store() {
+      const car ={
+        Brand : car_brand.value,
+        price : price.value,
+        key : key.value
+      }
+      console.log(car);
+
+      if(car.Brand == '' || car.price == '' || car.key =='' ){
+        alert("Please fill the form")
+      }
+      else{
+        if(car.key in localStorage){
+          alert("Already Exisist")
+        }
+        else{
+          localStorage.setItem(car.key,JSON.stringify(car))
+          alert("Details Successfully Added")
+
+        }
+
+      }
+      
+    }
+
+    function retrive(){
+      id=document.getElementById("sui").value
+      result=document.getElementById("retrive_result")
+      if ( id in localStorage){
+        let car=JSON.parse(localStorage.getItem(id))
+        console.log(car);
+        result.innerHTML = `
+        <p> name : ${car.Brand}</p>
+        <p> price :${car.price}</p>
+        <p> key : ${car.key}</p>`
+
+    }
+     else{
+          result.innerHTML =`
+          <p><strong>NOT FOUND</strong></p>`
+        }
+
+    }
+
+    // delete 
+
+    function remove(){
+       id=document.getElementById("suuii").value
+      result=document.getElementById("delete_result")
+
+      if(id in localStorage){
+        localStorage.removeItem(id)
+        result.innerHTML=`<p><strong>DELETED</strong></p>
+        `
+      }else{
+        result.innerHTML=`<p><strong> NOT FOUND</strong></p>
+        `
+
+      }
+      
+    }
+
+    function fclear(){
+      localStorage.clear()
+    }
+
+
+
+    
+
+  </script>
+
+</body>
+
+</html>
